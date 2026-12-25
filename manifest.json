@@ -1,13 +1,13 @@
 {
-  "version": "1.9",
-  "version_code": 190,
-  "title": "SP CHEAT MENU 4.8 — 1.9",
+  "version": "2.0",
+  "version_code": 200,
+  "title": "SP CHEAT MENU 4.8 — 2.0",
   "published": "2026-12-25",
-  "changelog": "SP CHEAT 1.9 — обход античита 1.0.8 (suspicion/autoban): отравление и лечение починены\n• 1.0.8: у HumanBone RPC_heal переименован в heal(); старый вызов по 85 костям давал verify_read FAIL, хост начислял suspicion и после 8 — RPC_autoban (бан в лобби). Это и был кик.\n• Отравление: хост — локальный heal(POISON) по костям (0 RPC); не хост — 1× RPC_heal на твоём poison-шприце в руке (authority=ты). Без шприца — сообщение в лог, невалидный RPC_heal не шлётся.\n• Лечение: свой human — локальный heal(MEDKIT) (0 RPC); цель — хост или свой MEDKIT/бинт в руке (1× RPC_heal на предмете).\n• Спавн объектов заблокирован, если ты не хост и не FREEPLAY (в 1.0.8 каждый такой RPC_spawn = +1 suspicion хосту, 8 → автобан).\n• Щит от кика/бана: добавлен перехват нового RPC_autoban (1.0.8). Главная защита — не копить suspicion.\n• RPC self-test больше не проверяет удалённый RPC_heal.",
+  "changelog": "SP CHEAT 2.0 — вкладка «15. Музыка»: замена музыки игры треками SoundCloud\n• Новая вкладка «15. Музыка»: отдельные ссылки SoundCloud для меню/лобби и для катки; слот переключается сам (лобби/меню = «Меню», активный раунд = «В катке»).\n• Глушится только музыка игры (Overlay.music в меню/лобби и human_user_interface.music в катке) — все звуки и эффекты игры (выстрелы, шаги, сирены, голос, diegetic) работают как обычно.\n• Трек играет через шину Music (громкость «Music Volume» и эффекты шины игры) или напрямую в Master — тумблер; плюс свой ползунок громкости -40…+6 дБ.\n• SoundCloud-резолвер: client_id берётся из JS SoundCloud, resolve трека/плейлиста (плейлист = первый трек), выбор HLS/AAC 160k → ffmpeg конвертит в mp3 160k в user://music_cache/ → AudioStreamMP3 по кругу. Повторный запуск играет из кэша без сети.\n• ffmpeg ищется в PATH, %LOCALAPPDATA%\\SPCheat, Winget-пакетах Gyan.FFmpeg, C:\\ffmpeg\\bin, user://ffmpeg.exe; кнопки «Проверить ffmpeg» и «Очистить кэш музыки». Go+/приватные треки — понятная ошибка, штатная музыка остаётся.\n• Ссылки, громкость, шина и тумблер сохраняются в user://sp_music.json и в профиле настроек — переживают выход/вход.",
   "mode": "overlay",
-  "payload_file": "Standard_Procedures_1.9_payload.zip",
-  "payload_size": 260353,
-  "payload_md5": "c76b0fb4b2f055025e56e25118a1db49",
-  "gdc_md5": "9cd397b76c7cf860a24afe3d0324be7a",
-  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v1.9/Standard_Procedures_1.9_payload.zip"
+  "payload_file": "Standard_Procedures_2.0_payload.zip",
+  "payload_size": 286814,
+  "payload_md5": "d614f64cecc795fde95a7fe037da015d",
+  "gdc_md5": "69252a522dde31f76364e27f2ea54c8b",
+  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v2.0/Standard_Procedures_2.0_payload.zip"
 }
