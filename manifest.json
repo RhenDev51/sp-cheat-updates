@@ -1,13 +1,13 @@
 {
-  "version": "1.5",
-  "version_code": 150,
-  "title": "SP CHEAT MENU 4.8 — 1.5",
+  "version": "1.7",
+  "version_code": 170,
+  "title": "SP CHEAT MENU 4.8 — 1.7",
   "published": "2026-12-25",
-  "changelog": "SP CHEAT 1.5 — оптимизация: полу-физичная стрельба (и «0 отдача») больше не лагают\n• Причина лагов: каждый физ-тик (60 раз/с) вызывался полный скан дерева сцены (_my_weapons_all) для поиска своего оружия — на сцене это тысячи узлов. Теперь оружие берётся из дешёвого кэша: руки проверяются каждый тик, полный скан — не чаще раза в 2 с или сразу при смене оружия; свойства recoil/bullet_spread не перезаписываются, если значение не изменилось.\n• Плюс: «0 отдача» тоже использует кэш.",
+  "changelog": "SP CHEAT 1.7 — круг FOV: живой предпросмотр поверх меню + настройка цвета и толщины\n• Пока открыта вкладка «11. Aimbot», круг FOV рисуется поверх меню (отдельный слой выше GUI) и обновляется в реальном времени при движении ползунков FOV/толщины и смене цвета — сразу видно, что настраиваешь. Рядом с кругом подпись: FOV°, радиус в px, цвет; в центре — перекрестие.\n• Новые свойства круга: Цвет (Красный / Зелёный / Жёлтый / Голубой / Белый) и Толщина 1–6 px (по умолчанию Красный, 2 px). В игре круг рисуется выбранным цветом и толщиной; в меню предпросмотр с тенью для читаемости.\n• Всё сохраняется в конфиг.",
   "mode": "overlay",
-  "payload_file": "Standard_Procedures_1.5_payload.zip",
-  "payload_size": 254068,
-  "payload_md5": "19495155ed29d0d940a58fe1b93f2f07",
-  "gdc_md5": "5fb6df260277e8c3931a69d3692b6822",
-  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v1.5/Standard_Procedures_1.5_payload.zip"
+  "payload_file": "Standard_Procedures_1.7_payload.zip",
+  "payload_size": 257707,
+  "payload_md5": "c6e0348d8d8d6c83112d6d7db0da48c7",
+  "gdc_md5": "e655fb338ba88b24ca75e691bd98118f",
+  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v1.7/Standard_Procedures_1.7_payload.zip"
 }
