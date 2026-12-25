@@ -12,9 +12,10 @@
 
 ## Текущая версия
 
-**SP CHEAT 1.8** → см. [Releases](../../releases/latest) и `manifest.json`.
+**SP CHEAT 1.9** → см. [Releases](../../releases/latest) и `manifest.json`.
 
 ## Важно
 
 - Чит вшивается оверлеем в текущий PCK игры (заменяется только `tools/autoload/signalbuffer.gdc` + добавляются `cheat_net_patch.*`), данные и версия игры не трогаются.
 - Сторож (guard) после обновления игры Steam или «Проверить целостность» автоматически возвращает чит в новый PCK.
+- 1.0.8 anti-cheat: хост начисляет `suspicion` за невалидные RPC (`verify_read` FAIL, пустые payload, `RPC_spawn` без прав); 8 срабатываний → `RPC_autoban` (бан в лобби). В 1.9 старый `humanbone.RPC_heal` (переименован в `heal()`) больше не используется, спавн без хоста/FREEPLAY заблокирован, `RPC_autoban` перехватывается щитом.
