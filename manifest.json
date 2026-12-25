@@ -1,13 +1,13 @@
 {
-  "version": "1.8",
-  "version_code": 180,
-  "title": "SP CHEAT MENU 4.8 — 1.8",
+  "version": "1.9",
+  "version_code": 190,
+  "title": "SP CHEAT MENU 4.8 — 1.9",
   "published": "2026-12-25",
-  "changelog": "SP CHEAT 1.8 — режим бога без мгновенного вставания + чекбокс «не наводиться на свою команду»\n• Режим бога: убрано принудительное вставание из рагдолла — blood=100, consciousness=1.0, без стана/огня/яда, кости лечатся, но после нокдауна встаёшь как обычно (хочешь сразу — отдельный тумблер «Быстро вставать»).\n• «11. Aimbot»: новый чекбокс «🚫 Не наводиться на свою команду (аимбот + silent aim)» — по умолчанию ВКЛ. И аимбот, и silent aim игнорируют союзников (team == твоя команда): не тянут прицел и не разворачивают пули в своих. Выключил — снова можно наводиться на любых.",
+  "changelog": "SP CHEAT 1.9 — обход античита 1.0.8 (suspicion/autoban): отравление и лечение починены\n• 1.0.8: у HumanBone RPC_heal переименован в heal(); старый вызов по 85 костям давал verify_read FAIL, хост начислял suspicion и после 8 — RPC_autoban (бан в лобби). Это и был кик.\n• Отравление: хост — локальный heal(POISON) по костям (0 RPC); не хост — 1× RPC_heal на твоём poison-шприце в руке (authority=ты). Без шприца — сообщение в лог, невалидный RPC_heal не шлётся.\n• Лечение: свой human — локальный heal(MEDKIT) (0 RPC); цель — хост или свой MEDKIT/бинт в руке (1× RPC_heal на предмете).\n• Спавн объектов заблокирован, если ты не хост и не FREEPLAY (в 1.0.8 каждый такой RPC_spawn = +1 suspicion хосту, 8 → автобан).\n• Щит от кика/бана: добавлен перехват нового RPC_autoban (1.0.8). Главная защита — не копить suspicion.\n• RPC self-test больше не проверяет удалённый RPC_heal.",
   "mode": "overlay",
-  "payload_file": "Standard_Procedures_1.8_payload.zip",
-  "payload_size": 257742,
-  "payload_md5": "a809bff4b727a0035522b3fd409667ca",
-  "gdc_md5": "9f99f4fa32c2ed23232d288a68b45990",
-  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v1.8/Standard_Procedures_1.8_payload.zip"
+  "payload_file": "Standard_Procedures_1.9_payload.zip",
+  "payload_size": 260353,
+  "payload_md5": "c76b0fb4b2f055025e56e25118a1db49",
+  "gdc_md5": "9cd397b76c7cf860a24afe3d0324be7a",
+  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v1.9/Standard_Procedures_1.9_payload.zip"
 }
