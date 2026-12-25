@@ -12,7 +12,7 @@
 
 ## Текущая версия
 
-**SP CHEAT 1.7** → см. [Releases](../../releases/latest) и `manifest.json`.
+**SP CHEAT 1.8** → см. [Releases](../../releases/latest) и `manifest.json`.
 
 ## Важно
 
