@@ -12,10 +12,11 @@
 
 ## Текущая версия
 
-**SP CHEAT 1.9** → см. [Releases](../../releases/latest) и `manifest.json`.
+**SP CHEAT 2.0** → см. [Releases](../../releases/latest) и `manifest.json`.
 
 ## Важно
 
 - Чит вшивается оверлеем в текущий PCK игры (заменяется только `tools/autoload/signalbuffer.gdc` + добавляются `cheat_net_patch.*`), данные и версия игры не трогаются.
 - Сторож (guard) после обновления игры Steam или «Проверить целостность» автоматически возвращает чит в новый PCK.
-- 1.0.8 anti-cheat: хост начисляет `suspicion` за невалидные RPC (`verify_read` FAIL, пустые payload, `RPC_spawn` без прав); 8 срабатываний → `RPC_autoban` (бан в лобби). В 1.9 старый `humanbone.RPC_heal` (переименован в `heal()`) больше не используется, спавн без хоста/FREEPLAY заблокирован, `RPC_autoban` перехватывается щитом.
+- 1.0.8 anti-cheat: хост начисляет `suspicion` за невалидные RPC (`verify_read` FAIL, пустые payload, `RPC_spawn` без прав); 8 срабатываний → `RPC_autoban` (бан в лобби). В 1.9+ старый `humanbone.RPC_heal` (переименован в `heal()`) больше не используется, спавн без хоста/FREEPLAY заблокирован, `RPC_autoban` перехватывается щитом.
+- 2.0: вкладка «15. Музыка» — замена музыки игры (меню/лобби и катка) треками SoundCloud через локальный резолвер + ffmpeg-конвертацию HLS/AAC → mp3 в `user://music_cache/`; ссылки сохраняются в `user://sp_music.json` и профиле настроек. Звуки/эффекты игры не трогаются.
