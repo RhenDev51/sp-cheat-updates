@@ -1,0 +1,13 @@
+{
+  "version": "1.5",
+  "version_code": 150,
+  "title": "SP CHEAT MENU 4.8 — 1.5",
+  "published": "2026-12-25",
+  "changelog": "SP CHEAT 1.5 — оптимизация: полу-физичная стрельба (и «0 отдача») больше не лагают\n• Причина лагов: каждый физ-тик (60 раз/с) вызывался полный скан дерева сцены (_my_weapons_all) для поиска своего оружия — на сцене это тысячи узлов. Теперь оружие берётся из дешёвого кэша: руки проверяются каждый тик, полный скан — не чаще раза в 2 с или сразу при смене оружия; свойства recoil/bullet_spread не перезаписываются, если значение не изменилось.\n• Плюс: «0 отдача» тоже использует кэш.",
+  "mode": "overlay",
+  "payload_file": "Standard_Procedures_1.5_payload.zip",
+  "payload_size": 254068,
+  "payload_md5": "19495155ed29d0d940a58fe1b93f2f07",
+  "gdc_md5": "5fb6df260277e8c3931a69d3692b6822",
+  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v1.5/Standard_Procedures_1.5_payload.zip"
+}
