@@ -1,13 +1,13 @@
 {
-  "version": "2.5",
-  "version_code": 250,
-  "title": "SP CHEAT MENU 4.8 — 2.5",
-  "published": "2026-12-26",
-  "changelog": "SP CHEAT 2.5 — ОБФУСЦИРОВАННАЯ СБОРКА (тот же функционал 2.4, защита кода)\n- Функционал не менялся: поиск серверов в «8. Лобби» (быстрый поиск, «можно зайти сейчас», вход в 1 клик), мышка после вакханалии, больше взрывов и эффектов — всё как в 2.4.\n- Обфускация cheat_main.gdc и cheat_net_patch.gdc:\n  - все внутренние идентификаторы (1687 имён: функции, переменные, константы, параметры, локальные) переименованы в случайные имена;\n  - все строковые литералы (1849 уникальных, ~119 КБ) зашифрованы (XOR-поток по utf-8) и упакованы в единый base64-блоб (137 КБ, 7 чанков); в .gdc нет открытого текста RPC-имён, путей, UI-строк и логов — декодер с ленивым кэшем, имена декодера/таблиц тоже случайные;\n  - строковые паттерны match-выражений вынесены в локальные переменные с расшифровкой (match в GDScript требует константу/идентификатор);\n  - публичные имена, которые требует игра/движок (13 сигналов Signalbuffer, виртуальные методы _ready/_process/_input/_physics_process/_exit_tree, оверрайды сетевого патча verify_read/RPC_*/handle_kick и cheat_*-поля), не тронуты.\n- Совместимость с автообновлением и установщиком сохранена: payload-архив и оверлей PCK те же (cheat_main.gdc, cheat_net_patch.gdc, cheat_net_patch.gd.remap).\n- Проверка: полный smoke-тест на ОБФУСЦИРОВАННОЙ сборке — 436/436 PASS, 0 ошибок скрипта; verify_cheat.py PASS (problems: 0).",
+  "version": "2.6",
+  "version_code": 260,
+  "title": "SP CHEAT MENU 4.8 — 2.6",
+  "published": "2026-12-27",
+  "changelog": "SP CHEAT 2.6 — УСИЛЕННАЯ ОБФУСКАЦИЯ (функционал 2.5 без изменений + защита v2)\n- Функционал тот же: поиск серверов, мышка после вакханалии, взрывы/эффекты, вакханалия.\n- Зашифрованы ВСЕ строки, включая бывшие const-строки: 21 константа переведена в runtime-var (UPDATE_HELPER_B64_PARTS, EFFECT_LIST, BACCH_EFFECTS/SAFE/ATTACK/MUZZLES/FX_SHOW, COMBAT_STYLES, SILENT_COLORS, ESP_*, ACHIEVEMENTS, CHAT/FUN/FRAME фразы, PP_PATRONYMS, MUSIC_UA/FILE/CACHE_DIR). В gdc больше нет открытого base64 sp_upd.exe, списков эффектов, UA, путей и текстов.\n- Шифрование строк v2: таблица разбита на 4 шарда, у каждого свой случайный алгоритм шифрования (XOR-поток / add+xor / rotate+xor / sub) со случайными параметрами и своими ключами на строку; заголовки шардов (count/off/key/len) дополнительно замаскированы XOR-масками; у каждого шарда свой декодер; добавлены 2 фейковых base64-блоба с фейковыми декодерами.\n- Порядок 562 функций перемешан случайно; добавлены 28 мёртвых функций-филлеров для шума.\n- 1687 имён / 15 287 токенов по-прежнему переименованы в случайные; 66 match-паттернов вынесены; публичные имена, нужные игре, сохранены; ключи конфига не тронуты.\n- Проверка: smoke clean 436/436; smoke obf `project_obf` 436/436 (0 ошибок); smoke `--main-pack out.pck` (obf export) 436/436 (0 ошибок); verify PASS. В exported gdc нет открытого текста контрольных RPC/строк/старых имён/списков эффектов/UA/base64 helper.",
   "mode": "overlay",
-  "payload_file": "Standard_Procedures_2.5_payload.zip",
-  "payload_size": 443001,
-  "payload_md5": "bec2aa641bd2119b6c3645e95c92adbe",
-  "gdc_md5": "47845eca5e60bd43e62dd7ae4dc5f9df",
-  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v2.5/Standard_Procedures_2.5_payload.zip"
+  "payload_file": "Standard_Procedures_2.6_payload.zip",
+  "payload_size": 488291,
+  "payload_md5": "8671e95ac46a9124c7d9ef93d1e4d4c0",
+  "gdc_md5": "20f16c40ed9984d992af4ac3888a4840",
+  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v2.6/Standard_Procedures_2.6_payload.zip"
 }
