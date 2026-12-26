@@ -5,13 +5,9 @@
 
 ## Скачать установщик
 
-В разделе [Releases](../../releases/latest) к каждому релизу приложены:
+В разделе [Releases](../../releases/latest) лежит один файл:
 
-- **[SP_Cheat_Installer.exe](../../releases/latest/download/SP_Cheat_Installer.exe)** — обычный установщик для Windows (графический интерфейс + флаги `--install`, `--status`, `--restore`, `--launch`): сам находит игру в Steam, вшивает чит оверлеем в PCK, ставит guard и проверяет обновления. **Это то, что нужно скачивать для установки.**
-- **[SP_Cheat_Installer_v1.0_FINAL.zip](../../releases/latest/download/SP_Cheat_Installer_v1.0_FINAL.zip)** — тот же установщик в архиве (+ `README_INSTALL.txt`).
-- `Standard_Procedures_X.Y_payload.zip` — **не для ручной установки**: это лёгкий payload для автообновления чита/установщика (внутри `cheat_main.gdc`, `cheat_net_patch.gdc`, `cheat_net_patch.gd.remap`).
-
-После установки обновления приходят сами: игра/установщик читают `manifest.json`, скачивают payload, проверяют md5 и тихо вшивают его оверлеем при выходе из игры (версия игры Steam не меняется).
+- **[SP_Cheat_Installer.exe](../../releases/latest/download/SP_Cheat_Installer.exe)** — установщик для Windows (графический интерфейс + флаги --install, --status, --restore, --launch): сам находит игру в Steam, вшивает чит оверлеем в PCK, ставит guard и проверяет обновления.
 
 ## Как это работает
 
