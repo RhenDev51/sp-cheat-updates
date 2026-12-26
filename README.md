@@ -3,10 +3,20 @@
 Репозиторий-фид для автообновления чит-мода **SP CHEAT MENU 4.8** для игры *Standard Procedures* (Steam).
 Клиенты (чит в игре и установщик) проверяют `manifest.json` и тихо подтягивают `payload` из последнего релиза.
 
+## Скачать установщик
+
+В разделе [Releases](../../releases/latest) к каждому релизу приложены:
+
+- **[SP_Cheat_Installer.exe](../../releases/latest/download/SP_Cheat_Installer.exe)** — обычный установщик для Windows (графический интерфейс + флаги `--install`, `--status`, `--restore`, `--launch`): сам находит игру в Steam, вшивает чит оверлеем в PCK, ставит guard и проверяет обновления. **Это то, что нужно скачивать для установки.**
+- **[SP_Cheat_Installer_v1.0_FINAL.zip](../../releases/latest/download/SP_Cheat_Installer_v1.0_FINAL.zip)** — тот же установщик в архиве (+ `README_INSTALL.txt`).
+- `Standard_Procedures_X.Y_payload.zip` — **не для ручной установки**: это лёгкий payload для автообновления чита/установщика (внутри `cheat_main.gdc`, `cheat_net_patch.gdc`, `cheat_net_patch.gd.remap`).
+
+После установки обновления приходят сами: игра/установщик читают `manifest.json`, скачивают payload, проверяют md5 и тихо вшивают его оверлеем при выходе из игры (версия игры Steam не меняется).
+
 ## Как это работает
 
 - `manifest.json` — актуальный манифест: версия, changelog, ссылка на `payload`-архив, его размер и md5, а также md5 `cheat_main.gdc`.
-- Каждый релиз (тег `vX.Y`) содержит один файл — `Standard_Procedures_X.Y_payload.zip` (`cheat_main.gdc`, `cheat_net_patch.gdc`, `cheat_net_patch.gd.remap`).
+- Каждый релиз (тег `vX.Y`) содержит `Standard_Procedures_X.Y_payload.zip`, `SP_Cheat_Installer.exe`, `SP_Cheat_Installer_v1.0_FINAL.zip`.
 - Игра при заходе читает манифест: если версия новее — показывает окно «Доступно обновление» с changelog и кнопками **«Установить и перезапустить» / «Позже» / «Отклонить версию»**. Если не нажимать — `payload` скачивается в фоне, проверяется по md5 и **тихо вшивается оверлеем при выходе из игры** (версия игры Steam не меняется).
 - Обновления лёгкие: скачивается только `payload.zip`, а не 322 МБ PCK.
 
