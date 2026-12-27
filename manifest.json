@@ -1,13 +1,13 @@
 {
-  "version": "3.10",
-  "version_code": 400,
-  "title": "SP CHEAT MENU 4.8 — 3.10",
+  "version": "3.11",
+  "version_code": 410,
+  "title": "SP CHEAT MENU 4.8 — 3.11",
   "published": "2026-12-27",
-  "changelog": "SP CHEAT 3.10 — ФИКС ГУИ: ВЕРТИКАЛЬНЫЙ ТЕКСТ В КАРТОЧКЕ ТЕЛЕПОРТА\n- Причина: _label() включил autowrap для строки \"Цель: —\" в карточке «ТЕЛЕПОРТ» (HFlowContainer), но не выставил EXPAND_FILL — Label с autowrap в HFlowContainer получает минимальную ширину ~0 и текст складывается по одной букве вертикально.\n- Фикс: _tp_info_label теперь всегда EXPAND_FILL + autowrap + custom_minimum_size(0,18) после создания (как _target_info_label / _bacch_label).\n- Проверка: smoke 526/526 PASS; verify PASS.",
+  "changelog": "SP CHEAT 3.11 — ФИКСЫ: АВТО-ВОЗВРАТ В ЛОББИ ПО ГАЛОЧКЕ, STEAM НЕ ВИСИТ В «STOPPING»\n- АВТО-ВОЗВРАТ: чекбокс «Авто-возврат в лобби после кика/бана» теперь реально управляет поведением (раньше _shield_auto_rejoin был true по умолчанию и не синхронизировался с UI — возврат работал всегда, даже с выключенной галочкой). Теперь по умолчанию ВЫКЛ, чекбокс синхронизирован, а при выключении цикл возврата (leave_lobby → joinLobby → waitlist) немедленно останавливается и в _shield_tick есть страховка: если авто-возврат выкл — stages сбрасываются.\n- STEAM «STOPPING»: чит больше НЕ запускает guard-процесс sp_upd.exe --guard из процесса игры. Steam считает дочерние процессы игры своими: вечный child-процесс guard не давал игре завершиться (вечное «Останавливается/Stopping», пока не перезапустишь Steam). Guard по-прежнему ставит установщик (HKCU Run + отдельный запуск, не child игры), а при выходе из игры _exit_tree/_notification убивают дочерний ffmpeg (если запущен) и сохраняют настройки.\n- Тесты: 528/528 PASS (clean + obf + out.pck), verify PASS.",
   "mode": "overlay",
-  "payload_file": "Standard_Procedures_3.10_payload.zip",
-  "payload_size": 562737,
-  "payload_md5": "82129afc37214f5b5119e6b7a5c21b1d",
-  "gdc_md5": "4e6935a20943770f7163b5af17a03e8a",
-  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v3.10/Standard_Procedures_3.10_payload.zip"
+  "payload_file": "Standard_Procedures_3.11_payload.zip",
+  "payload_size": 564308,
+  "payload_md5": "a050fcc9bb385c34dd4c7eff80cb8843",
+  "gdc_md5": "efeef55ebddfd9e020ae01b155a44e7b",
+  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v3.11/Standard_Procedures_3.11_payload.zip"
 }
