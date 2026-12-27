@@ -1,13 +1,13 @@
 {
-  "version": "3.7",
-  "version_code": 370,
-  "title": "SP CHEAT MENU 4.8 — 3.7",
+  "version": "3.8",
+  "version_code": 380,
+  "title": "SP CHEAT MENU 4.8 — 3.8",
   "published": "2026-12-27",
-  "changelog": "SP CHEAT 3.7 — КАМЕРА: CUSTOM FOV + УБРАТЬ ФИЗИЧЕСКУЮ КАМЕРУ; САМБО: ДЕРЖИТ ВПЛОТНУЮ К РУКАМ, ПИН НЕ ОТРЫВАЕТСЯ\n- КАМЕРА (вкладка «01 Персонаж» → карточка «КАМЕРА»):\n  • Custom FOV — чекбокс + слайдер 30–150°: FOV камеры фиксируется на твоём значении и не пляшет от бега/приседа/прицела.\n  • «Убрать физическую камеру» — гасит тряску экрана (screen_shake_offset), наклон головы (head_tilt), включает stablecamera и ставит camera_target ровно в глаза: камера не болтается при беге, падении, ударах и прицеливании.\n- САМБО: жертва/объект теперь держится прямо у ладони (точка хвата = кисть руки, а не 1.3 м впереди); если жертва дальше 0.75 м — жёсткий дожим к руке в тот же тик.\n- Пин не отрывается: блокировка RPC-отпуска (sambo_lock) как в 3.6 — линия CrossNetworkPin не рвётся, пока зажата кнопка захвата.\n- Тесты: 517/517 PASS (clean + obf + out.pck), verify PASS.",
+  "changelog": "SP CHEAT 3.8 — ФИКСЫ: SILENT AIM СНОВА РАБОТАЕТ, КАМЕРА НЕ ПУЛЬСИРУЕТ, САМБО БЕЗ МАГНИТА\n- Silent Aim: ствол снова разворачивается корректно — крутится `muzzle_point/shooter` (именно он в `weapon.shoot_round()` задаёт направление пули и `shooter.global_transform.basis.y`), `muzzle_point` не трогается; при выключении/промахе/вне FOV восстанавливается исходный поворот shooter. (В 3.7 крутился muzzle_point, а shoot_round берёт направление от shooter — пули летели мимо.)\n- Камера (Custom FOV / «Убрать физическую камеру»): убрана пульсация FOV при беге.\n  • `_camera_tick` теперь в `_physics_process` (priority 1000 → после player.gd/human.gd), а не в `_process`;\n  • при Custom FOV используется штатный `player.fov_override` + `fov_override_enabled=true` (player.gd:251 сбрасывает lerp-пульсацию точным значением), плюс точная установка `camera.fov`;\n  • при «убрать физическую камеру» `camera_target` = eyespoint, `screen_shake_offset`/`head_tilt` = 0, `stablecamera=true`, камера плавно (30/с) идёт к camera_target и держит rotation от camera_target — никакого шатания.\n- Самбо: убраны «магниты». При обычном захвате (жертва у руки) — никаких `RPC_remote_apply_impulse` по кости и `RPC_apply_velocity` по телу: держит штатный CrossNetworkPin + `sambo_lock`. Мягкий возврат скоростью только если жертва оторвалась дальше 2.5 м от кисти (убежал/поволокли).\n- Тесты: 516/516 PASS (clean + obf + out.pck), verify PASS.",
   "mode": "overlay",
-  "payload_file": "Standard_Procedures_3.7_payload.zip",
-  "payload_size": 561917,
-  "payload_md5": "34007bb003c708d39f7d56d397dea517",
-  "gdc_md5": "990a4fa12ee96bb9ef0fbefd77bc659e",
-  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v3.7/Standard_Procedures_3.7_payload.zip"
+  "payload_file": "Standard_Procedures_3.8_payload.zip",
+  "payload_size": 560190,
+  "payload_md5": "d1bc2877e06529dbeb4909b6f942ee4b",
+  "gdc_md5": "ac0a442cb08c3cae5359dfc320411d23",
+  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v3.8/Standard_Procedures_3.8_payload.zip"
 }
