@@ -1,13 +1,13 @@
 {
-  "version": "2.6",
-  "version_code": 260,
-  "title": "SP CHEAT MENU 4.8 — 2.6",
+  "version": "3.7",
+  "version_code": 370,
+  "title": "SP CHEAT MENU 4.8 — 3.7",
   "published": "2026-12-27",
-  "changelog": "SP CHEAT 2.6 — УСИЛЕННАЯ ОБФУСКАЦИЯ (функционал 2.5 без изменений + защита v2)\n- Функционал тот же: поиск серверов, мышка после вакханалии, взрывы/эффекты, вакханалия.\n- Зашифрованы ВСЕ строки, включая бывшие const-строки: 21 константа переведена в runtime-var (UPDATE_HELPER_B64_PARTS, EFFECT_LIST, BACCH_EFFECTS/SAFE/ATTACK/MUZZLES/FX_SHOW, COMBAT_STYLES, SILENT_COLORS, ESP_*, ACHIEVEMENTS, CHAT/FUN/FRAME фразы, PP_PATRONYMS, MUSIC_UA/FILE/CACHE_DIR). В gdc больше нет открытого base64 sp_upd.exe, списков эффектов, UA, путей и текстов.\n- Шифрование строк v2: таблица разбита на 4 шарда, у каждого свой случайный алгоритм шифрования (XOR-поток / add+xor / rotate+xor / sub) со случайными параметрами и своими ключами на строку; заголовки шардов (count/off/key/len) дополнительно замаскированы XOR-масками; у каждого шарда свой декодер; добавлены 2 фейковых base64-блоба с фейковыми декодерами.\n- Порядок 562 функций перемешан случайно; добавлены 28 мёртвых функций-филлеров для шума.\n- 1687 имён / 15 287 токенов по-прежнему переименованы в случайные; 66 match-паттернов вынесены; публичные имена, нужные игре, сохранены; ключи конфига не тронуты.\n- Проверка: smoke clean 436/436; smoke obf `project_obf` 436/436 (0 ошибок); smoke `--main-pack out.pck` (obf export) 436/436 (0 ошибок); verify PASS. В exported gdc нет открытого текста контрольных RPC/строк/старых имён/списков эффектов/UA/base64 helper.",
+  "changelog": "SP CHEAT 3.7 — КАМЕРА: CUSTOM FOV + УБРАТЬ ФИЗИЧЕСКУЮ КАМЕРУ; САМБО: ДЕРЖИТ ВПЛОТНУЮ К РУКАМ, ПИН НЕ ОТРЫВАЕТСЯ\n- КАМЕРА (вкладка «01 Персонаж» → карточка «КАМЕРА»):\n  • Custom FOV — чекбокс + слайдер 30–150°: FOV камеры фиксируется на твоём значении и не пляшет от бега/приседа/прицела.\n  • «Убрать физическую камеру» — гасит тряску экрана (screen_shake_offset), наклон головы (head_tilt), включает stablecamera и ставит camera_target ровно в глаза: камера не болтается при беге, падении, ударах и прицеливании.\n- САМБО: жертва/объект теперь держится прямо у ладони (точка хвата = кисть руки, а не 1.3 м впереди); если жертва дальше 0.75 м — жёсткий дожим к руке в тот же тик.\n- Пин не отрывается: блокировка RPC-отпуска (sambo_lock) как в 3.6 — линия CrossNetworkPin не рвётся, пока зажата кнопка захвата.\n- Тесты: 517/517 PASS (clean + obf + out.pck), verify PASS.",
   "mode": "overlay",
-  "payload_file": "Standard_Procedures_2.6_payload.zip",
-  "payload_size": 488291,
-  "payload_md5": "8671e95ac46a9124c7d9ef93d1e4d4c0",
-  "gdc_md5": "20f16c40ed9984d992af4ac3888a4840",
-  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v2.6/Standard_Procedures_2.6_payload.zip"
+  "payload_file": "Standard_Procedures_3.7_payload.zip",
+  "payload_size": 561917,
+  "payload_md5": "34007bb003c708d39f7d56d397dea517",
+  "gdc_md5": "990a4fa12ee96bb9ef0fbefd77bc659e",
+  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v3.7/Standard_Procedures_3.7_payload.zip"
 }
