@@ -1,13 +1,13 @@
 {
-  "version": "3.14",
-  "version_code": 413,
-  "title": "SP CHEAT MENU 4.8 — 3.14",
+  "version": "3.15",
+  "version_code": 414,
+  "title": "SP CHEAT MENU 4.8 — 3.15",
   "published": "2026-12-29",
-  "changelog": "SP CHEAT 3.14 - фикс вкладки «10. Кастом-серверы»: статус-лейблы больше не сжимаются в столбик по одной букве\n- Исправлено отображение всех статусных и информационных строк на вкладке «10. Кастом-серверы»: раньше «Лобби: не в лобби…», «Карты (level_references)…», «Host-меню…» и другие лейблы с autowrap выводились вертикальной колонкой по одному символу.\n- Причина: _label() для короткого/пустого начального текста ставил SIZE_SHRINK_BEGIN; после динамического заполнения длинным текстом с AUTOWRAP_WORD_SMART ширина лейбла схлопывалась до одного символа.\n- Добавлен _cs_wrap_label(): всем динамическим статус-лейблам вкладки принудительно выставляются AUTOWRAP_WORD_SMART, SIZE_EXPAND_FILL и custom_minimum_size.x = 0 — текст тянется на всю ширину карточки.\n- Затронуты: _cs_status, _cs_info_label, _cs_version_status, _cs_pck_status, _cs_host_status, _cs_refs_status, _cs_refs_label.\n- Тесты: 560/560 PASS (clean + obf + out.pck), verify PASS.",
+  "changelog": "SP CHEAT 3.15 - фикс кастомных режимов на встроенных сценах: other_settings наследуются (TDM/Arena/VIP/Hostage больше не падают)\n- Исправлена регистрация кастомного режима поверх встроенной сцены (например, «Бойня» / «Выживи в контейнере» на res://levels/gamemodes/tdm/gamemode_tdm.tscn): раньше other_settings оставался пустым, и TDM падал на other_settings[\"Team Differences\"] при старте раунда.\n- _cs_register_gamemode теперь ищет в Globals.gamemode_references существующую ссылку с той же сценой (сравнение по объекту PackedScene и resource_path) и копирует её other_settings и other_settings_descriptions; переданные явно other_settings накатываются поверх.\n- Для TDM добавлен страховочный набор ключей по умолчанию (Team Differences=false, Melee Kits=false, Free Market Kits=false), если готовая ссылка не найдена.\n- Касается всех встроенных режимов: TDM, Arena, Hostage, VIP, Undercover — их сцены читают other_settings[\"...\"] напрямую.\n- Тесты: 561/561 PASS (clean + obf + out.pck), verify PASS.",
   "mode": "overlay",
-  "payload_file": "Standard_Procedures_3.14_payload.zip",
-  "payload_size": 605414,
-  "payload_md5": "06f66fcf9ecf96475fc7c3bd4a3e51c6",
-  "gdc_md5": "0f4f005de064e92faac8f6d3a3848e49",
-  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v3.14/Standard_Procedures_3.14_payload.zip"
+  "payload_file": "Standard_Procedures_3.15_payload.zip",
+  "payload_size": 606991,
+  "payload_md5": "a48fcbf275ebba510b156a340ab8bd70",
+  "gdc_md5": "c7bd88c59704bc6e2bd5228d0a1e8bec",
+  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v3.15/Standard_Procedures_3.15_payload.zip"
 }
