@@ -1,13 +1,13 @@
 {
-  "version": "3.11",
-  "version_code": 410,
-  "title": "SP CHEAT MENU 4.8 — 3.11",
-  "published": "2026-12-27",
-  "changelog": "SP CHEAT 3.11 — ФИКСЫ: АВТО-ВОЗВРАТ В ЛОББИ ПО ГАЛОЧКЕ, STEAM НЕ ВИСИТ В «STOPPING»\n- АВТО-ВОЗВРАТ: чекбокс «Авто-возврат в лобби после кика/бана» теперь реально управляет поведением (раньше _shield_auto_rejoin был true по умолчанию и не синхронизировался с UI — возврат работал всегда, даже с выключенной галочкой). Теперь по умолчанию ВЫКЛ, чекбокс синхронизирован, а при выключении цикл возврата (leave_lobby → joinLobby → waitlist) немедленно останавливается и в _shield_tick есть страховка: если авто-возврат выкл — stages сбрасываются.\n- STEAM «STOPPING»: чит больше НЕ запускает guard-процесс sp_upd.exe --guard из процесса игры. Steam считает дочерние процессы игры своими: вечный child-процесс guard не давал игре завершиться (вечное «Останавливается/Stopping», пока не перезапустишь Steam). Guard по-прежнему ставит установщик (HKCU Run + отдельный запуск, не child игры), а при выходе из игры _exit_tree/_notification убивают дочерний ffmpeg (если запущен) и сохраняют настройки.\n- Тесты: 528/528 PASS (clean + obf + out.pck), verify PASS.",
+  "version": "3.12",
+  "version_code": 411,
+  "title": "SP CHEAT MENU 4.8 — 3.12",
+  "published": "2026-12-29",
+  "changelog": "SP CHEAT 3.12 — САМБО И ПИНЫ: ХВАТ НА КОНТАКТЕ, БЕЗ ФАНТОМНЫХ ПИВОТОВ И ЛИМИТОВ ДИСТАНЦИИ\n- Пины больше не висят в воздухе: node_b пина теперь кисть-владелец пина (hand_cross_network_pin — child of hand), а не hips жертвы. Пивот пина ложится ровно на поверхность кисти/кости в точке хвата; раньше смещение между hips и пином давало фантомную точку в стороне от тела. Исправлено для «Притянуть к себе (пин)», «Гирлянды» (все к тебе и bacch), «Пина-ловушки» и «Повесить на якорь».\n- Убраны лимиты дистанции у пинов: _pick_far_anchor берёт любой RigidBody3D вне human'а (приоритет authority 0, из них самый дальний), без порогов 10–55 м и запасного ≥4 м.\n- Самбо: авто-захват ставит только grabbed_object (без пина). Пока кисть далеко от кости (> 0.42 м), жертва подтягивается к кисти импульсом через RPC_apply_velocity (causal = мои hips, импульс масштабируется по числу костей и массе), фантомный пин не ставится. Как только кисть на контакте (≤ 0.42 м) — ставится штатный пин RPC_set_nodes(кисть, кость). Старый фантомный пин (кисть > 0.95 м от кости) снимается и переставляется через подтягивание.\n- Бросок самбо: сначала скорость/урон/импульс/эффект, потом снятие sambo_lock, отпуск пинов и очистка grabbed_object_L/R (RPC_update_grabbed_object «»), кулдаун 350 мс — жертва больше не остаётся висеть на переставленном пине и не хватается повторно в том же кадре.\n- Смоук-тесты: 529/529 PASS (clean + obf + out.pck), verify PASS.",
   "mode": "overlay",
-  "payload_file": "Standard_Procedures_3.11_payload.zip",
-  "payload_size": 564308,
-  "payload_md5": "a050fcc9bb385c34dd4c7eff80cb8843",
-  "gdc_md5": "efeef55ebddfd9e020ae01b155a44e7b",
-  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v3.11/Standard_Procedures_3.11_payload.zip"
+  "payload_file": "Standard_Procedures_3.12_payload.zip",
+  "payload_size": 567595,
+  "payload_md5": "862740ab91a7f9ad936a3741cbc63d17",
+  "gdc_md5": "2037e58251107ecc4f27a54d269b7e50",
+  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v3.12/Standard_Procedures_3.12_payload.zip"
 }
