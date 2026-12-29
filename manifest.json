@@ -1,13 +1,13 @@
 {
-  "version": "3.13",
-  "version_code": 412,
-  "title": "SP CHEAT MENU 4.8 — 3.13",
+  "version": "3.14",
+  "version_code": 413,
+  "title": "SP CHEAT MENU 4.8 — 3.14",
   "published": "2026-12-29",
-  "changelog": "SP CHEAT 3.13 - новая вкладка «10. Кастом-серверы»: лобби 30+, SP_modded, кастомные карты и режимы\n- Добавлена отдельная вкладка «10. Кастом-серверы» (в навигации — категория «🌐 КАСТОМ-СЕРВЕРЫ») с полным набором инструментов для кастомных серверов и режимов по схеме сообщества (Cash Run, The Home Mod, Standard Procedures ModPack).\n- Кастом-лобби 30+: имя, пароль, Friends Only/Public, лимит участников 2–250 (пресеты 8/16/30/40/50/100/250), создание напрямую через Network.create_lobby({name, type, password, limit, key}). При лимите > 8 ключ SP_modded ставится автоматически — лобби отображается как modded и не режется штатным ограничением 8.\n- Кнопки быстрого создания «30 слотов + SP_modded» и «50 слотов + SP_modded», плюс защита от повторного создания, когда уже находишься в лобби.\n- Метаданные текущего лобби: запись key (SP_modded / SP_testingenvironment), tags, version через Steam.setLobbyData; инфо-строка с lobby_id, хостом, числом участников, лимитом, ключом и версией.\n- Кастомная версия: суффикс к application/config/version (например 1.0.9-custom1) — ванильные клиенты получают version mismatch, клиенты с тем же суффиксом заходят; кнопка возврата базовой версии 1.0.9. На диске игра остаётся 1.0.9.\n- Загрузка PCK мода/карты в запущенную игру через ProjectSettings.load_resource_pack(path, true) с проверками пути и расширения.\n- Регистрация кастомной карты: LevelReference (name, description, level_path, thumbnail, is_arena/is_atkdef/is_vip) добавляется в Globals.level_references; регистрация кастомного режима: GamemodeReference (name, description, gamemode_scene PackedScene, default_round_length/starting_cash/target_profits, совместимость с картами, other_settings) добавляется в Globals.gamemode_references. Индексы совпадают с сетевыми RPC_spawn/RPC_update_lobby_settings.\n- Пикеры карт и режимов в lobby_menu перестраиваются на лету из Globals.*_references (level_listing.tscn / gamemode_listing.tscn) — новые карта и режим сразу доступны для выбора в лобби.\n- Патч штатного Host-меню: player_limit_spinbox.max_value до 250 и принудительный modded_checkbutton; кнопка возврата исходных значений. Список зарегистрированных ссылок в Globals с индексами.\n- Для кастомной карты/режима всем участникам нужен тот же PCK и одинаковый порядок регистрации (индексы); ванильные клиенты без PCK кастомные сцены не загрузят, для них работает лобби 30+ на встроенных картах/режимах без суффикса версии.\n- Тесты: 559/559 PASS (clean + obf + out.pck), verify PASS.",
+  "changelog": "SP CHEAT 3.14 - фикс вкладки «10. Кастом-серверы»: статус-лейблы больше не сжимаются в столбик по одной букве\n- Исправлено отображение всех статусных и информационных строк на вкладке «10. Кастом-серверы»: раньше «Лобби: не в лобби…», «Карты (level_references)…», «Host-меню…» и другие лейблы с autowrap выводились вертикальной колонкой по одному символу.\n- Причина: _label() для короткого/пустого начального текста ставил SIZE_SHRINK_BEGIN; после динамического заполнения длинным текстом с AUTOWRAP_WORD_SMART ширина лейбла схлопывалась до одного символа.\n- Добавлен _cs_wrap_label(): всем динамическим статус-лейблам вкладки принудительно выставляются AUTOWRAP_WORD_SMART, SIZE_EXPAND_FILL и custom_minimum_size.x = 0 — текст тянется на всю ширину карточки.\n- Затронуты: _cs_status, _cs_info_label, _cs_version_status, _cs_pck_status, _cs_host_status, _cs_refs_status, _cs_refs_label.\n- Тесты: 560/560 PASS (clean + obf + out.pck), verify PASS.",
   "mode": "overlay",
-  "payload_file": "Standard_Procedures_3.13_payload.zip",
-  "payload_size": 602040,
-  "payload_md5": "3195ed9448f0e87f2b98326ff7f49df4",
-  "gdc_md5": "d6ae8c512d9c9755e5f5f0cb80d0e62a",
-  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v3.13/Standard_Procedures_3.13_payload.zip"
+  "payload_file": "Standard_Procedures_3.14_payload.zip",
+  "payload_size": 605414,
+  "payload_md5": "06f66fcf9ecf96475fc7c3bd4a3e51c6",
+  "gdc_md5": "0f4f005de064e92faac8f6d3a3848e49",
+  "payload_url": "https://github.com/RhenDev51/sp-cheat-updates/releases/download/v3.14/Standard_Procedures_3.14_payload.zip"
 }
